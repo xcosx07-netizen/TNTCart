@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.example.railbomb.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ArrowHitMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
