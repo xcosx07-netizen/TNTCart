@@ -1,6 +1,7 @@
 package com.example.railbomb.mixin;
 
 import net.minecraft.block.BlockState;
+import net.minecraft.entity.EntityType;
 import net.minecraft.entity.projectile.PersistentProjectileEntity;
 import net.minecraft.entity.vehicle.TntMinecartEntity;
 import net.minecraft.registry.tag.BlockTags;
@@ -29,7 +30,8 @@ public abstract class ArrowHitMixin {
         double y = pos.getY() + 0.0625;
         double z = pos.getZ() + 0.5;
 
-        TntMinecartEntity cart = new TntMinecartEntity(world, x, y, z);
+        TntMinecartEntity cart = new TntMinecartEntity(EntityType.TNT_MINECART, world);
+        cart.setPosition(x, y, z);
         world.spawnEntity(cart);
 
         world.createExplosion(cart, x, y, z, 4.0f, World.ExplosionSourceType.TNT);
